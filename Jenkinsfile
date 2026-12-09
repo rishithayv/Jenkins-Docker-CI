@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                sh 'python3 app.py'
+                sh 'python app.py'
             }
         }
 
