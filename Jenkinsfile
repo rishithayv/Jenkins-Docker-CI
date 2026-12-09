@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:55000"
+        REGISTRY = "localhost:5050"
         IMAGE_NAME = "rishitha-app"
     }
 
