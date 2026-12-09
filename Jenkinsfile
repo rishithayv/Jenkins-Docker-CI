@@ -1,10 +1,9 @@
-
 pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5050"
-        IMAGE_NAME = "rishitha-app"
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
     }
 
     stages {
@@ -14,38 +13,29 @@ pipeline {
             }
         }
 
-          stage('2. python version check') {
+        stage('2. Application Build & Test') {
             steps {
-                sh 'python3 --version'
-            }
-        }
-        
-        stage('3. Application Build & Test') {
-            steps {
-                sh 'python3 app.py'
+                bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python312\\python.exe app.py'
             }
         }
 
-        stage('4. Build & Tag Docker Image') {
+        stage('3. Build & Tag Docker Image') {
             steps {
-                sh """
-                    docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} \
-                    -t ${REGISTRY}/${IMAGE_NAME}:latest .
-                """
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
-        stage('5. Push Image to Registry') {
+        stage('4. Push Image to Registry') {
             steps {
-                sh "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                sh "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available in the registry."
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
